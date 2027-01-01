@@ -1,0 +1,20 @@
+# Monthly, grouped updates keep CI minutes low. Security updates still arrive as soon as they're published.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    groups:
+      web: { patterns: ["*"] }
+  - package-ecosystem: pip
+    directory: /aggregator
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    groups:
+      python: { patterns: ["*"] }

@@ -1,0 +1,5 @@
+# Companies or domains whose jobs must never be shown (e.g. after a takedown request).
+# See docs/takedown.md. Matching ignores case and accents.
+
+companies: []
+url_domains: []

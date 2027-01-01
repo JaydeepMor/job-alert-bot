@@ -1,0 +1,37 @@
+# Job feeds and run settings. Company boards live in companies.yml.
+# Before enabling a feed, read its terms in docs/sources.md.
+
+settings:
+  max_age_days: 30          # jobs older than this are never shown or kept
+  run_deadline_minutes: 18  # sources not started by then are skipped (workflow hard limit is 25)
+  workers: 8                # sources fetched in parallel (each host is still rate-limited)
+  min_interval_seconds: 0.35
+
+feeds:
+  usajobs:
+    enabled: true
+    # 2210 IT management, 1550 computer science, 0854 computer engineering, 1560 data science
+    category_codes: [2210, 1550, 854, 1560]
+    days: 30
+    max_pages: 6
+
+  arbeitnow:
+    enabled: true
+    max_pages: 8
+
+  remoteok:
+    enabled: true
+
+  himalayas:
+    enabled: true
+    days: 2         # the feed is newest-first; each run reads the last two days
+    max_pages: 80   # 20 jobs per page (API maximum)
+
+  adzuna:
+    enabled: false
+    reason: >-
+      Adzuna's terms require a commercial licence when listings are shown behind a login
+      (this site requires sign-in). Enable only after obtaining a licence from Adzuna.
+    countries: [in, us, gb, de, nz, at, be, fr, it, nl, pl, es]
+    days: 2
+    max_pages: 2

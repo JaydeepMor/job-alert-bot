@@ -1,0 +1,29 @@
+name: Add a company
+description: Suggest a company whose public job board should be included.
+title: "Add company: "
+labels: ["company request"]
+body:
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+    validations:
+      required: true
+  - type: input
+    id: careers
+    attributes:
+      label: Careers page link
+      description: The page where the company lists its jobs.
+      placeholder: https://boards.greenhouse.io/example
+    validations:
+      required: true
+  - type: dropdown
+    id: ats
+    attributes:
+      label: Job board system (if you know it)
+      options: [Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, Personio, "Other / not sure"]
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: For example which countries the company hires in.

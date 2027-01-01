@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+
+# Node / website
+node_modules/
+web/dist/
+
+# Secrets and local settings (never commit these)
+.env
+.env.*
+!.env.example
+*.local
+.claude/
+
+# Misc
+*.log
+.DS_Store

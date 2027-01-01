@@ -1,0 +1,5 @@
+# Changes to automation, database schema and security settings always need the maintainer's review.
+*                       @JaydeepMor
+/.github/               @JaydeepMor
+/supabase/              @JaydeepMor
+/aggregator/src/job_alert_bot/http.py   @JaydeepMor

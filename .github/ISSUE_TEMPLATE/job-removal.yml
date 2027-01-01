@@ -1,0 +1,30 @@
+name: Job removal request
+description: For employers and job boards that want their listings removed.
+title: "Remove listings: "
+labels: ["takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We remove listings on request, usually within a few days, and block the company so its jobs aren't collected again.
+        Please don't include personal data (names, phone numbers) in this public issue.
+  - type: input
+    id: company
+    attributes:
+      label: Company or job board
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Which listings?
+      description: Links to the jobs on Job Alert Bot or on your site, or "all listings".
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I'm authorised to make this request for the company or job board named above.
+          required: true

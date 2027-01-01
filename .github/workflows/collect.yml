@@ -1,0 +1,69 @@
+name: Collect jobs
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 08:00 IST every day (GitHub may start scheduled runs late)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and save jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
+      CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+      HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
+    steps:
+      - name: Check out the repository
+        # actions/checkout does not support SHA-256 repositories yet (actions/checkout#1843), so plain git is used.
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}" || git fetch -q --depth=1 origin "${GITHUB_REF}"
+          git checkout -q --detach FETCH_HEAD
+          git log -1 --format="Checked out %H"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --disable-pip-version-check --require-hashes -r aggregator/requirements.lock
+          python -m pip install --disable-pip-version-check --no-deps -e aggregator
+      - name: Apply database migrations
+        run: python -m job_alert_bot migrate
+      - name: Collect jobs
+        run: python -m job_alert_bot collect
+
+  keep-alive:
+    # GitHub disables scheduled workflows in public repositories after 60 days without
+    # repository activity. Re-enabling them through the API once a week resets that timer.
+    name: Keep scheduled workflows enabled
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    if: github.event_name == 'schedule'
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Re-enable scheduled workflows on Mondays
+        run: |
+          if [ "$(date -u +%u)" = "1" ]; then
+            for wf in collect.yml deploy.yml; do
+              gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${wf}/enable" && echo "enabled ${wf}"
+            done
+          else
+            echo "Not Monday; nothing to do."
+          fi
