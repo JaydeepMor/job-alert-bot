@@ -39,8 +39,8 @@ jobs:
           python -m pip install --disable-pip-version-check --no-deps -e aggregator
       - name: Lint
         run: |
-          ruff check aggregator/src aggregator/tests scripts
-          ruff format --check aggregator/src aggregator/tests scripts
+          ruff check --config aggregator/pyproject.toml aggregator/src aggregator/tests scripts
+          ruff format --check --config aggregator/pyproject.toml aggregator/src aggregator/tests scripts
       - name: Validate config files
         run: python -m job_alert_bot validate-config
       - name: Run tests

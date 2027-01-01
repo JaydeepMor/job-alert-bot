@@ -12,6 +12,10 @@ updates:
     open-pull-requests-limit: 3
     groups:
       web: { patterns: ["*"] }
+    ignore:
+      # Types must match the Node.js version used in CI (24 LTS), not the newest release.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: pip
     directory: /aggregator
     schedule: { interval: monthly }
