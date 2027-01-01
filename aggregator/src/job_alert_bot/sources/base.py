@@ -43,7 +43,6 @@ class Source(ABC):
     type: ClassVar[str]
     label: ClassVar[str]
     priority: ClassVar[int] = 100  # higher wins when the same job appears in several sources
-    attribution_url: ClassVar[str | None] = None
 
     def __init__(self, http: HttpClient, company: str | None = None, board: str | None = None, **options: Any) -> None:
         self.http = http

@@ -60,9 +60,6 @@ class Job:
     dedupe_key: str
     source_priority: int
 
-    def as_row(self) -> dict[str, Any]:
-        return dict(self.__dict__)
-
 
 @dataclass
 class FieldStats:

@@ -22,7 +22,6 @@ class USAJobs(Source):
     type = "usajobs"
     label = "USAJOBS"
     priority = 90
-    attribution_url = "https://www.usajobs.gov/"
     PAGE = 500
 
     def fetch(self) -> Iterable[Any]:
@@ -84,7 +83,6 @@ class Arbeitnow(Source):
     type = "arbeitnow"
     label = "Arbeitnow"
     priority = 50
-    attribution_url = "https://www.arbeitnow.com/"
 
     def fetch(self) -> Iterable[Any]:
         items: list[dict] = []
@@ -118,7 +116,6 @@ class RemoteOK(Source):
     type = "remoteok"
     label = "Remote OK"
     priority = 40
-    attribution_url = "https://remoteok.com/"
 
     def fetch(self) -> Iterable[Any]:
         data = self.http.get_json("https://remoteok.com/api")
@@ -144,7 +141,6 @@ class Himalayas(Source):
     type = "himalayas"
     label = "Himalayas"
     priority = 40
-    attribution_url = "https://himalayas.app/"
     IT_PARENT_CATEGORIES: ClassVar[frozenset[str]] = frozenset(
         {"Developer", "Data Science", "IT", "Design", "Product", "DevOps", "Engineering", "Security", "QA"}
     )
@@ -199,59 +195,4 @@ class Himalayas(Source):
         )
 
 
-class Adzuna(Source):
-    """Adzuna search API.
-
-    Disabled by default: Adzuna's terms require a commercial licence when listings are
-    shown behind a login, which this site does. Enable only with a licence from Adzuna.
-    """
-
-    type = "adzuna"
-    label = "Adzuna"
-    priority = 30
-    attribution_url = "https://www.adzuna.com/"
-
-    def fetch(self) -> Iterable[Any]:
-        app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
-        if not app_id or not app_key:
-            raise FetchError("ADZUNA_APP_ID or ADZUNA_APP_KEY is not set")
-        items: list[dict] = []
-        for country in self.options.get("countries") or []:
-            for page in range(1, int(self.options.get("max_pages", 2)) + 1):
-                data = self.http.get_json(
-                    f"https://api.adzuna.com/v1/api/jobs/{country}/search/{page}",
-                    params={
-                        "app_id": app_id,
-                        "app_key": app_key,
-                        "results_per_page": 50,
-                        "category": "it-jobs",
-                        "max_days_old": self.options.get("days", 2),
-                        "sort_by": "date",
-                    },
-                )
-                batch = data.get("results") or []
-                for row in batch:
-                    row["_country"] = country
-                items.extend(batch)
-                if len(batch) < 50:
-                    break
-        self.full_snapshot = False
-        return items
-
-    def parse(self, item: dict, f: Fields) -> RawPosting | None:
-        loc = item.get("location") or {}
-        return RawPosting(
-            external_id=str(item["id"]),
-            title=html_to_text(item["title"]),
-            company=(item.get("company") or {}).get("display_name") or "",
-            url=item["redirect_url"],
-            location_texts=f.get("location", lambda: [loc["display_name"]] if loc.get("display_name") else [], []) or [],
-            country_hints=[c for c in [country_code(str(item.get("_country", "")).upper())] if c],
-            posted_at=f.get("posted_at", lambda: parse_datetime(item.get("created"))),
-            description=f.get("description", lambda: html_to_text(item.get("description"))),
-            employment_type=f.get("employment_type", lambda: employment_type(item.get("contract_time") or item.get("contract_type"))),
-            salary=f.get("salary", lambda: salary_text(item.get("salary_min"), item.get("salary_max"))),
-        )
-
-
-FEED_SOURCES: dict[str, type[Source]] = {cls.type: cls for cls in (USAJobs, Arbeitnow, RemoteOK, Himalayas, Adzuna)}
+FEED_SOURCES: dict[str, type[Source]] = {cls.type: cls for cls in (USAJobs, Arbeitnow, RemoteOK, Himalayas)}

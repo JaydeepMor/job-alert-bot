@@ -223,7 +223,3 @@ def extract_skills(*texts: str | None, limit: int = 25) -> list[str]:
             if len(found) >= limit:
                 break
     return found
-
-
-def all_skill_names() -> list[str]:
-    return sorted(set(SKILLS) | set(CASE_SENSITIVE), key=str.lower)

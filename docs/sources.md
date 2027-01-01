@@ -23,7 +23,7 @@ most 30 days (saved jobs: 90 days).
 
 | Source | Why |
 |---|---|
-| [Adzuna](https://developer.adzuna.com/docs/terms_of_service) | Implemented but **disabled**: its terms require a commercial licence when listings are shown behind a login, which this site does. Enable only with a licence (`config/sources.yml`), and then show the "Adzuna" attribution its terms require. |
+| [Adzuna](https://developer.adzuna.com/docs/terms_of_service) | Its terms require a commercial licence when listings are shown behind a login, which this site does. |
 | [Remotive](https://github.com/remotive-com/remote-jobs-api) | Its terms forbid displaying its jobs in a way that collects sign-ups, and this site requires sign-in. |
 | [hh.ru](https://dev.hh.ru/admin/developer_agreement) | Its developer terms allow the data only for registered hh.ru users and forbid building a database that serves it to others (clauses 4.3 and 4.6). |
 | Jooble | No API terms found, and its site terms forbid republishing content without written permission. |

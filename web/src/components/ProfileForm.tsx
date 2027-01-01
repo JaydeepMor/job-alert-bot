@@ -153,10 +153,12 @@ export function ProfileForm({ profile, submitLabel, onSaved }: Props) {
             aria-describedby={describe("phoneNumber")}
           />
         </div>
-        {errors.phoneNumber && (
+        {errors.phoneNumber ? (
           <p id={`${id}-phoneNumber-error`} className="mt-1 text-sm text-danger">
             {errors.phoneNumber}
           </p>
+        ) : (
+          <p className="muted mt-1 text-xs">Kept on your profile only. It's never shown to anyone or used to contact you.</p>
         )}
       </div>
 

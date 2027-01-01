@@ -1,4 +1,4 @@
-from job_alert_bot.skills import all_skill_names, extract_skills
+from job_alert_bot.skills import extract_skills
 
 
 def test_common_skills():
@@ -28,8 +28,3 @@ def test_react_native_is_separate():
     skills = extract_skills("React Native mobile apps")
     assert "React Native" in skills
     assert "React" not in skills
-
-
-def test_names_are_unique_and_sorted():
-    names = all_skill_names()
-    assert len(names) == len(set(names))

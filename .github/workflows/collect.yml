@@ -22,8 +22,6 @@ jobs:
       SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
       CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
-      ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
-      ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
       HIMALAYAS_API_KEY: ${{ secrets.HIMALAYAS_API_KEY }}
     steps:
       - name: Check out the repository

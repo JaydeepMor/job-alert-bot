@@ -26,12 +26,3 @@ feeds:
     enabled: true
     days: 2         # the feed is newest-first; each run reads the last two days
     max_pages: 80   # 20 jobs per page (API maximum)
-
-  adzuna:
-    enabled: false
-    reason: >-
-      Adzuna's terms require a commercial licence when listings are shown behind a login
-      (this site requires sign-in). Enable only after obtaining a licence from Adzuna.
-    countries: [in, us, gb, de, nz, at, be, fr, it, nl, pl, es]
-    days: 2
-    max_pages: 2

@@ -11,7 +11,7 @@ def test_repository_config_is_valid():
     sources = load_sources()
     load_blocklist()
     assert len(companies.companies) > 50
-    assert sources.feeds["adzuna"].enabled is False  # needs a commercial licence for sites behind a login
+    assert set(sources.feeds) <= {"usajobs", "arbeitnow", "remoteok", "himalayas"}
 
 
 @pytest.mark.parametrize(

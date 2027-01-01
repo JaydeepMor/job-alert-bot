@@ -53,13 +53,13 @@ export function SignInView({ onSignIn, error }: { onSignIn: (p: Provider) => voi
           </p>
         )}
         <p className="muted mt-5 max-w-sm text-sm leading-relaxed">
-          Signing in shares your name, email and photo from Google or GitHub. We never email you or show your details to anyone. Read the{" "}
+          For people aged 18 or older. Signing in shares your name, email and photo from Google or GitHub; we never email you or show your details to anyone. By continuing you agree to the{" "}
           <a className="underline underline-offset-2" href={`${import.meta.env.BASE_URL}privacy/`}>
             privacy policy
           </a>{" "}
           and{" "}
           <a className="underline underline-offset-2" href={`${import.meta.env.BASE_URL}terms/`}>
-            terms
+            terms of use
           </a>
           .
         </p>

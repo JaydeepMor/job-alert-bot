@@ -14,7 +14,7 @@ const THEME_NEXT: Record<Theme, Theme> = { system: "light", light: "dark", dark:
 const THEME_LABEL: Record<Theme, string> = { system: "Theme: match device", light: "Theme: light", dark: "Theme: dark" };
 const THEME_ICON: Record<Theme, string> = { system: "monitor", light: "sun", dark: "moon" };
 
-export function Wordmark() {
+function Wordmark() {
   return (
     <span className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight">
       <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="size-7" />

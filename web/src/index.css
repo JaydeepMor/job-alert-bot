@@ -42,6 +42,16 @@
   ::selection {
     @apply bg-signal/40;
   }
+  /* Everything clickable shows the hand cursor (Tailwind's reset makes buttons use the arrow). */
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary,
+  label:has(input[type="checkbox"]),
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
 }
 
 @utility btn {

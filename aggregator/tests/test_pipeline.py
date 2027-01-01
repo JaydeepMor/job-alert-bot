@@ -90,11 +90,11 @@ def test_full_run_with_mocked_sources(make_http):
     companies = CompaniesFile(
         companies=[{"name": "Acme", "ats": "greenhouse", "board": "acme"}, {"name": "Beta", "ats": "lever", "board": "beta"}]
     )
-    sources = SourcesFile(feeds={"remoteok": {"enabled": True}, "adzuna": {"enabled": False}})
+    sources = SourcesFile(feeds={"remoteok": {"enabled": True}, "arbeitnow": {"enabled": False}})
     result = run(http, companies, sources, Blocklist())
     statuses = {r.source_key: r.status for r in result.reports}
     assert statuses == {"greenhouse:acme": "ok", "lever:beta": "failed", "remoteok": "failed"}
     assert result.status == "partial"
     assert len(result.jobs) == 1 and result.jobs[0].match_countries == ["US"]
-    assert "adzuna" not in statuses
-    assert set(FEED_SOURCES) >= {"usajobs", "arbeitnow", "remoteok", "himalayas", "adzuna"}
+    assert "arbeitnow" not in statuses  # disabled feeds are not run
+    assert set(FEED_SOURCES) == {"usajobs", "arbeitnow", "remoteok", "himalayas"}

@@ -3,10 +3,9 @@ import { isValidPhoneNumber, parsePhoneNumberWithError, type CountryCode } from 
 // Same rules as the database CHECK constraints in supabase/migrations.
 const NAME_FORBIDDEN = /[0-9<>{}[\]@#$%^&*_=+|\\/~`"!?;:]/;
 const TITLE_FORBIDDEN = /[<>{}[\]`\\]/;
-// eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u001f\u007f]/;
 
-export interface ProfileInput {
+interface ProfileInput {
   fullName: string;
   profileTitle: string;
   phoneCountry: string;
@@ -19,7 +18,7 @@ export interface ProfileErrors {
   phoneNumber?: string;
 }
 
-export interface CleanProfile {
+interface CleanProfile {
   full_name: string;
   profile_title: string | null;
   phone_e164: string | null;

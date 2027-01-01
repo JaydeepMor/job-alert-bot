@@ -16,20 +16,6 @@ def _rx(*patterns: str) -> re.Pattern[str]:
     return re.compile(r"(?<![\w])(?:" + "|".join(patterns) + r")(?![\w])")
 
 
-CATEGORY_LABELS: dict[str, str] = {
-    "engineering": "Software Engineering",
-    "ai_ml": "AI & Machine Learning",
-    "data": "Data & Analytics",
-    "devops": "DevOps, SRE & Platform",
-    "security": "Security & DevSecOps",
-    "qa": "QA & Testing",
-    "infrastructure": "IT Infrastructure & Networking",
-    "support": "Technical Support",
-    "design": "Design (UX/UI)",
-    "product": "Product Management",
-    "management": "Engineering Management",
-}
-
 # Checked in this order; the first match wins.
 CATEGORY_RULES: list[tuple[str, re.Pattern[str]]] = [
     (
@@ -506,15 +492,6 @@ RESCUE_RE = _rx(
     r"abap",
     r"softwareentwicklung",
 )
-
-SENIORITY_LABELS: dict[str, str] = {
-    "intern": "Intern / Trainee",
-    "junior": "Junior / Entry",
-    "mid": "Mid-level",
-    "senior": "Senior",
-    "lead": "Lead / Staff / Principal",
-    "manager": "Manager / Director",
-}
 
 SENIORITY_RULES: list[tuple[str, re.Pattern[str]]] = [
     (

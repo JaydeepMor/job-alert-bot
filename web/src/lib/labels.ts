@@ -60,7 +60,6 @@ export const SOURCE_LABELS: Record<string, { name: string; url?: string }> = {
   arbeitnow: { name: "Arbeitnow", url: "https://www.arbeitnow.com/" },
   remoteok: { name: "Remote OK", url: "https://remoteok.com/" },
   himalayas: { name: "Himalayas", url: "https://himalayas.app/" },
-  adzuna: { name: "Adzuna", url: "https://www.adzuna.com/" },
 };
 
 export const POSTED_WITHIN = [

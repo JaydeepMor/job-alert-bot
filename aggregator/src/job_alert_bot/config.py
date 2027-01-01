@@ -63,7 +63,6 @@ class CompaniesFile(BaseModel):
 class FeedConfig(BaseModel):
     model_config = ConfigDict(extra="allow")
     enabled: bool = True
-    reason: str | None = None
 
 
 class Settings(BaseModel):
