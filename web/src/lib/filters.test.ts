@@ -21,6 +21,6 @@ describe("filters in the URL", () => {
   });
 
   it("counts active filters", () => {
-    expect(activeFilterCount({ ...EMPTY_FILTERS, countries: ["IN"], includeUnspecifiedRemote: false, days: 3 })).toBe(3);
+    expect(activeFilterCount({ ...EMPTY_FILTERS, countries: ["IN"], includeUnspecifiedRemote: true, days: 3 })).toBe(3);
   });
 });

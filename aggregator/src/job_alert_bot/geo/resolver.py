@@ -32,7 +32,8 @@ NOISE_RE = re.compile(
     r"\b(remote|remotely|hybrid|on[- ]?site|onsite|in[- ]office|office|based|only|flexible|"
     r"work from home|wfh|home|fully|first|100%|multiple locations|various locations|locations?|"
     r"hq|headquarters|time ?zones?|timezone|friendly|preferred|required|country|any|within|from|"
-    r"the|in|of|and|or|working|work|opportunity|position|job|team|area|region|metro|greater)\b",
+    r"the|in|of|and|or|working|work|opportunity|position|job|team|area|region|metro|greater|"
+    r"perm|permanent|temp|temporary|contract|full[- ]time|part[- ]time|n/?a|tbd|tba|various|multiple)\b",
     re.IGNORECASE,
 )
 WORD_RE = re.compile(r"[\w.'’]+", re.UNICODE)
@@ -153,6 +154,15 @@ def _resolve_segment(segment: str) -> tuple[list[str], list[str]]:
         for kind, value in _scan_words(token):
             (countries if kind == "country" else regions).append(value)
 
+    if len(countries) > 1:
+        # "Georgia, United States": a name that is both a country and a region of another
+        # country found in the same location is read as the region.
+        for token in tokens:
+            hit = _lookup_phrase(fold(token), token)
+            if hit and hit[0] == "country":
+                regions_of = {cc for cc, _ in geo_data().admin1.get(fold(token), [])}
+                if regions_of & (set(countries) - {hit[1]}):
+                    countries = [c for c in countries if c != hit[1]]
     if countries:
         return countries, regions
 
@@ -193,6 +203,12 @@ def _resolve_segment(segment: str) -> tuple[list[str], list[str]]:
     return countries, regions
 
 
+def _tidy(text: str) -> str:
+    """Collapse whitespace and empty parts such as "Bengaluru, , India"."""
+    text = re.sub(r"(\s*,)+", ",", " ".join(text.split()))
+    return re.sub(r",(?=\S)", ", ", text).strip(" ,;")
+
+
 def _dedupe(items: list[str]) -> list[str]:
     seen: set[str] = set()
     return [x for x in items if not (x in seen or seen.add(x))]
@@ -212,7 +228,7 @@ def resolve_locations(
     remote_hint / work_mode_hint: structured flags from the source, if any.
     mode_texts: other text (e.g. the title) used only to detect remote/hybrid.
     """
-    clean_texts = _dedupe([" ".join(str(t).split()) for t in texts if t and str(t).strip()])
+    clean_texts = [t for t in _dedupe([_tidy(str(t)) for t in texts if t]) if t]
     countries: list[str] = [c.upper() for c in country_hints if c and len(c) == 2]
     regions: list[str] = []
     modes: list[str] = []

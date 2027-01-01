@@ -117,7 +117,7 @@ export function FilterPanel({ filters, facets, onChange }: Props) {
         )}
         <div className="mt-2 rounded-md bg-ink/[0.04] p-2 dark:bg-white/[0.04]">
           <Check
-            label="Also show remote jobs with no country stated"
+            label="Include remote jobs that don't say which countries"
             count={facets?.remote_unspecified}
             checked={filters.includeUnspecifiedRemote}
             onChange={() => set({ includeUnspecifiedRemote: !filters.includeUnspecifiedRemote })}

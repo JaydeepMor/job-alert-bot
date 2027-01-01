@@ -74,6 +74,20 @@ def test_structured_hints_and_title_remote():
     assert result.work_mode == "remote"
 
 
+def test_us_state_named_like_a_country():
+    assert resolve_locations(["Georgia, United States"]).countries == ["US"]
+    assert resolve_locations(["Tbilisi, Georgia"]).countries == ["GE"]
+
+
+def test_contract_words_are_not_places():
+    # "PERM" (permanent) must not be read as the Russian city Perm.
+    assert resolve_locations(["PERM - N/A; San Francisco (US-SFO-MKT555)"]).countries == ["US"]
+
+
+def test_display_drops_empty_parts():
+    assert resolve_locations(["bengaluru, , India"]).display == "bengaluru, India"
+
+
 def test_multiple_locations():
     result = resolve_locations(["New York, NY; London, UK"])
     assert result.countries == ["US", "GB"]

@@ -116,6 +116,7 @@ EMPLOYMENT_TYPES = {
     "befristet": "Temporary",
     "intern": "Internship",
     "working student": "Working student",
+    "student": "Working student",
     "werkstudent": "Working student",
     "apprentice": "Apprenticeship",
     "ausbildung": "Apprenticeship",

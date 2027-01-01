@@ -275,7 +275,7 @@ class Personio(Source):
     def fetch(self) -> Iterable[Any]:
         domain = self.options.get("domain") or "de"
         url = f"https://{_slug(self.board)}.jobs.personio.{domain}/xml"
-        text = self.http.get_text(url, params={"language": "en"})
+        text = self.http.get_text(url)  # default language: "language=en" is empty for German-only ads
         root = SafeET.fromstring(text.encode("utf-8"))  # defusedxml: no entity expansion attacks
         return list(root.iter("position"))
 
@@ -293,12 +293,12 @@ class Personio(Source):
 
         domain = self.options.get("domain") or "de"
         job_id = tag("id")
-        offices = [tag("office"), *[o.text for o in item.iter("additionalOffice") if o.text]]
+        offices = [tag("office"), *[o.text for o in item.findall("additionalOffices/office") if o.text]]
         return RawPosting(
             external_id=str(job_id),
             title=tag("name") or "",
             company=self.company or tag("subcompany") or "",
-            url=f"https://{_slug(self.board)}.jobs.personio.{domain}/job/{quote(str(job_id), safe='')}",
+            url=tag("applyUrl") or f"https://{_slug(self.board)}.jobs.personio.{domain}/job/{quote(str(job_id), safe='')}",
             location_texts=f.get("location", lambda: [o for o in offices if o], []) or [],
             posted_at=f.get("posted_at", lambda: parse_datetime(tag("createdAt"))),
             description=f.get("description", description),

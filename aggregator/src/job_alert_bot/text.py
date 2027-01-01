@@ -133,6 +133,8 @@ def safe_url(value: object) -> str | None:
         return None
     if parts.scheme == "http":
         url = "https://" + url[len("http://") :]
+    if parts.port in (80, 443):
+        url = url.replace(f"{parts.hostname}:{parts.port}", parts.hostname or "", 1)
     return url[:2000]
 
 

@@ -14,7 +14,7 @@ export const EMPTY_FILTERS: Filters = {
   q: "",
   skills: [],
   countries: [],
-  includeUnspecifiedRemote: true,
+  includeUnspecifiedRemote: false,
   modes: [],
   categories: [],
   levels: [],
@@ -37,7 +37,7 @@ export function parseFilters(search: string): Filters {
     q: (params.get("q") ?? "").slice(0, 100),
     skills: list(params.get("skills")),
     countries: list(params.get("countries")).filter((c) => /^[A-Z]{2}$/.test(c)),
-    includeUnspecifiedRemote: params.get("unspecified") !== "0",
+    includeUnspecifiedRemote: params.get("unspecified") === "1",
     modes: list(params.get("modes")),
     categories: list(params.get("categories")),
     levels: list(params.get("levels")),
@@ -51,7 +51,7 @@ export function serializeFilters(filters: Filters): string {
   for (const key of LIST_KEYS) {
     if (filters[key].length) params.set(key, filters[key].join(","));
   }
-  if (!filters.includeUnspecifiedRemote) params.set("unspecified", "0");
+  if (filters.includeUnspecifiedRemote) params.set("unspecified", "1");
   if (filters.days !== 30) params.set("days", String(filters.days));
   return params.toString();
 }
@@ -64,6 +64,6 @@ export function activeFilterCount(filters: Filters): number {
     filters.categories.length +
     filters.levels.length +
     (filters.days !== 30 ? 1 : 0) +
-    (filters.includeUnspecifiedRemote ? 0 : 1)
+    (filters.includeUnspecifiedRemote ? 1 : 0)
   );
 }

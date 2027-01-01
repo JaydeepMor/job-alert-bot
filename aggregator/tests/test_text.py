@@ -26,6 +26,7 @@ def test_safe_url():
     assert safe_url("javascript:alert(1)") is None
     assert safe_url("/relative/path") is None
     assert safe_url('https://example.com/"onmouseover') is None
+    assert safe_url("https://www.usajobs.gov:443/job/1") == "https://www.usajobs.gov/job/1"
 
 
 def test_parse_datetime_formats():

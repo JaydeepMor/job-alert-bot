@@ -28,6 +28,10 @@ from job_alert_bot.classify import classify
         ("Fachinformatiker Systemintegration (m/w/d)", "infrastructure", None),
         ("Data Engineer Intern", "data", "intern"),
         ("Software Engineer, New Grad", "engineering", "junior"),
+        ("Principal Software Development Engineer, Design Systems (Web)", "engineering", "lead"),
+        ("Design Systems Designer", "design", None),
+        ("Stage: DevOps et processus CI/CD (F/H)", "devops", "intern"),
+        ("Senior Hardware DevOps Engineer (Linux & Bare Metal)", "devops", "senior"),
     ],
 )
 def test_it_titles(title, category, seniority):
@@ -47,6 +51,8 @@ def test_it_titles(title, category, seniority):
         "Graphic Designer",
         "Recruiter",
         "Corporate Accounting Analyst",
+        "Hardware Design Engineer",
+        "PCB Layout Engineer",
     ],
 )
 def test_non_it_titles(title):
